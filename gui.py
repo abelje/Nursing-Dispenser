@@ -559,7 +559,9 @@ def load_patient_screen(patient, name):
         refresh_drug_frame()
         refresh_dispense_frame()
 
-        root.after(5000, dispense)
+        root.after(10000, dispense)
+
+    dispense()
 
     dispense_button = ttk.Button(
         root,
