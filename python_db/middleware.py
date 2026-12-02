@@ -1,5 +1,6 @@
 import time
 
+from hardware.drawer import open_drawer
 from .sqlite_code import *
 
 def authenticate(username, pswd):
@@ -40,6 +41,6 @@ def amount_given(drug_name):
     database_update_drug_count(drug_name)
 
 def dispense_drug(drug_drawer_num):
-    # open_drawer(drug_drawer_num)
+    open_drawer(drug_drawer_num)
     print(f"opened drawer {drug_drawer_num}")
     # time.sleep(10)
