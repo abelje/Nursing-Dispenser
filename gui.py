@@ -1,14 +1,7 @@
-import ctypes
 import tkinter as tk
 from tkinter import ttk
 
 from python_db.middleware import *
-
-# from ../python_db/middleware import (amount_given,
-#                         authenticate,
-#                         get_patient,
-#                         get_drug,
-#                         update_last_login, dispense_drug)
 
 def check_login_info(username, password):
     name = username.get()
@@ -544,16 +537,30 @@ def load_patient_screen(patient, name):
 
     refresh_dispense_frame()
 
+    dispensing_msg = tk.Label(root, height=2, width=50)
+
     def dispense():
-        for drug in dispense_table:
-            dispense_drug(drug["drawer_num"])
-            drugs.append(drug)
-            amount_given(drug["name"])
+        if not dispense_table:
+            dispensing_msg.grid_remove()
+            return
 
-        dispense_table.clear()
+        drug = dispense_table[0]
 
+        dispensing_msg.grid(column=2, row=2, columnspan=2, sticky='n')
+        dispensing_msg.config(text=f"Dispensing {drug['name']}")
+
+        dispense_drug(drug["drawer_num"])
+        amount_given(drug["name"])
+
+        # update the tables
+        drugs.append(drug)
+        del dispense_table[0]
+
+        # refresh the frames as each drug is dispensed
         refresh_drug_frame()
         refresh_dispense_frame()
+
+        root.after(5000, dispense)
 
     dispense_button = ttk.Button(
         root,
