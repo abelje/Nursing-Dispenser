@@ -13,10 +13,10 @@ DB_PATH = BASE_DIR / "db" / "wlcnursing.db"
 # Create SQLAlchemy database URL
 DATABASE_URL = f"sqlite:///{DB_PATH.as_posix()}"
 
+engine = db.create_engine(DATABASE_URL, echo=False)
 
 def get_user(username, pswd):
     # connect the database
-    engine = db.create_engine(DATABASE_URL, echo=False)
     conn = engine.connect()
     metadata = db.MetaData()
     user = db.Table('user', metadata, autoload_with=engine)
@@ -50,7 +50,6 @@ def get_user(username, pswd):
 
 def database_get_patient(username):
     # connect the database
-    engine = db.create_engine(DATABASE_URL, echo=False)
     conn = engine.connect()
     metadata = db.MetaData()
     patient = db.Table('patient', metadata, autoload_with=engine)
@@ -86,7 +85,6 @@ def database_get_patient(username):
 
 def database_get_drug(patient_name):
     # connect the database
-    engine = db.create_engine(DATABASE_URL, echo=False)
     conn = engine.connect()
     metadata = db.MetaData()
     patient = db.Table('patient', metadata, autoload_with=engine)
@@ -119,7 +117,6 @@ def database_get_drug(patient_name):
 
 def database_update_last_login(username):
     # connect the database
-    engine = db.create_engine(DATABASE_URL, echo=False)
     metadata = db.MetaData()
     user = db.Table('user', metadata, autoload_with=engine)
 
@@ -148,4 +145,3 @@ def database_update_drug_count(drug_name):
 
     with engine.begin() as conn:
         conn.execute(query)
-        conn.commit()

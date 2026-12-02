@@ -440,7 +440,6 @@ def load_patient_screen(patient, name):
                 # nonlocal dispense_table
 
                 dispense_table.append(d)
-                amount_given(d["name"])
                 drugs.remove(d)
 
                 # refresh the screen
@@ -550,7 +549,7 @@ def load_patient_screen(patient, name):
         dispensing_msg.config(text=f"Dispensing {drug['name']}")
 
         dispense_drug(drug["drawer_num"])
-        amount_given(drug["name"])
+        # amount_given(drug["name"])
 
         # update the tables
         drugs.append(drug)
