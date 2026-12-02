@@ -561,8 +561,6 @@ def load_patient_screen(patient, name):
 
         root.after(10000, dispense)
 
-    dispense()
-
     dispense_button = ttk.Button(
         root,
         text="dispense",
