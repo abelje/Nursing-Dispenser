@@ -17,7 +17,7 @@ def init_hat():
     """Ensure all servos are closed and leds off"""
     for i in range(0, 15): # set all servos are closed
         kit.servo[i].angle = 90
-    for i in range (0, 15): # turn off leds
+    for i in range (9, 15): # turn off leds
         hat.channels[i].duty_cycle = 0
 
 def open_drawer(drawer_id):
