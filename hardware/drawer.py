@@ -18,7 +18,7 @@ def init_hat():
     for i in range(0, 15): # set all servos are closed
         kit.servo[i].angle = 90
     for i in range (0, 15): # turn off leds
-         hat.channels[i].duty_cycle = 0
+        hat.channels[i].duty_cycle = 0
 
 def open_drawer(drawer_id):
     """Open selected drawer, then reverse after a short time"""
@@ -34,4 +34,4 @@ if __name__ == "__main__":
 
     init_hat()
 
-    open_drawer(0)
+    open_drawer(1)
