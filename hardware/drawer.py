@@ -15,20 +15,21 @@ kit = ServoKit(channels=16) # Global kit for servos
 
 def init_hat():
     """Ensure all servos are closed and leds off"""
-    for i in range(0, 9): # set all servos are closed
+    for i in range(0, 8): # set all servos are closed
         kit.servo[i].angle = 90
-    for i in range (9, 16): # turn off leds
+    for i in range (8, 16): # turn off leds
         hat.channels[i].duty_cycle = 0
 
 def open_drawer(drawer_id):
     """Open selected drawer, then reverse after a short time"""
-    kit.servo[drawer_id-1].angle = 0 # decrement id by 1 to get it into 0-15
-    if (drawer_id-1) <= 8: # stop from assigning to a servo
-        hat.channels[15 - drawer_id - 1].duty_cycle = 0xffff # led on
+    real_servo = drawer_id - 1
+    kit.servo[real_servo].angle = 0 # decrement id by 1 to get it into 0-15
+    if real_servo < 8: # stop from assigning to a servo
+        hat.channels[15 - real_servo].duty_cycle = 0xffff # led on
     sleep(10)
-    kit.servo[drawer_id-1].angle = 90
-    if (drawer_id-1) <= 8: # stop from assigning to a servo
-        hat.channels[15 - drawer_id - 1].duty_cycle = 0 # led off
+    kit.servo[real_servo].angle = 90
+    if (real_servo) < 8: # stop from assigning to a servo
+        hat.channels[15 - real_servo].duty_cycle = 0 # led off
 
 if __name__ == "__main__":
 
