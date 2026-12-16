@@ -1,6 +1,6 @@
 --create tables
 
-CREATE TABLE IF NOT EXISTS user(
+CREATE TABLE user(
     ID INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL,
     password TEXT NOT NULL,
@@ -8,14 +8,14 @@ CREATE TABLE IF NOT EXISTS user(
     last_login TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS patient(
+CREATE TABLE patient(
     ID INTEGER PRIMARY KEY,
     first_name TEXT NOT NULL,
     last_name TEXT NOT NULL,
     date_of_birth TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS user_patient (
+CREATE TABLE user_patient (
     user_id INTEGER,
     patient_id INTEGER,
 
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS user_patient (
         REFERENCES patient(ID)
 );
 
-CREATE TABLE IF NOT EXISTS drug(
+CREATE TABLE drug(
     ID INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     drawer_num INTEGER NOT NULL,
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS drug(
     drug_count INTEGER NOT NULL DEFAULT 0
 );
 
-CREATE TABLE IF NOT EXISTS patient_drug(
+CREATE TABLE patient_drug(
     patient_id INTEGER,
     drug_id INTEGER,
 
