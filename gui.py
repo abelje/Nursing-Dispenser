@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import time
 import tkinter as tk
 from tkinter import ttk
 
@@ -546,8 +547,11 @@ def load_patient_screen(patient, name):
 
         drug = dispense_table[0]
 
+        # display the dispensing message
         dispensing_msg.grid(column=2, row=2, columnspan=2, sticky='n')
         dispensing_msg.config(text=f"Dispensing {drug['name']}")
+
+        time.sleep(1)
 
         dispense_drug(drug["drawer_num"])
         # amount_given(drug["name"])

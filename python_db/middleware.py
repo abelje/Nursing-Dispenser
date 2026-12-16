@@ -42,5 +42,5 @@ def amount_given(drug_name):
 
 def dispense_drug(drug_drawer_num):
     open_drawer(drug_drawer_num)
-    print(f"opened drawer {drug_drawer_num}")
+    # print(f"opened drawer {drug_drawer_num}")
     # time.sleep(10)
