@@ -551,9 +551,6 @@ def load_patient_screen(patient, name):
         dispensing_msg.grid(column=2, row=2, columnspan=2, sticky='n')
         dispensing_msg.config(text=f"Dispensing {drug['name']}")
 
-        root.after(100, lambda: finish_dispensing(drug))
-
-    def finish_dispensing(drug):
         dispense_drug(drug["drawer_num"])
         # amount_given(drug["name"])
 
@@ -565,6 +562,7 @@ def load_patient_screen(patient, name):
         refresh_drug_frame()
         refresh_dispense_frame()
 
+        root.after(10000, close_drawer(drug))
         root.after(10000, dispense)
 
     dispense_button = ttk.Button(

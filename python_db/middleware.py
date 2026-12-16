@@ -44,3 +44,6 @@ def dispense_drug(drug_drawer_num):
     open_drawer(drug_drawer_num)
     # print(f"opened drawer {drug_drawer_num}")
     # time.sleep(10)
+
+def close_drawer(drug_drawer_num):
+    close_drawer(drug_drawer_num)
