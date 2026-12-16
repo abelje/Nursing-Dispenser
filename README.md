@@ -115,3 +115,8 @@ The power supply is wired with power coming out from the right, one going to the
 These wires get inserted into the hat, as shown below:
 
 ![wiring](/images/wiring-overhead-view.jpg)
+
+### Hardware Code
+Hardware Code is stored in ```/hardware/drawer.py```. This code gives 2 functions:
+    - ```init_drawer``` which initializes the servos for the drawers and the leds. 
+    - ```open_drawer``` which rotates the servo to unlock the drawer, allowing the user to open the drawer, followed by it closing.
