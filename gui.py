@@ -551,8 +551,9 @@ def load_patient_screen(patient, name):
         dispensing_msg.grid(column=2, row=2, columnspan=2, sticky='n')
         dispensing_msg.config(text=f"Dispensing {drug['name']}")
 
-        root.update_idletasks()
+        root.after(10, lambda: finish_dispensing(drug))
 
+    def finish_dispensing(drug):
         dispense_drug(drug["drawer_num"])
         # amount_given(drug["name"])
 
