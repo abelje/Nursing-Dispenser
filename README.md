@@ -11,7 +11,7 @@ A application was made using tkinter to allow for the mock dispensing of medicin
 ## Raspberry Pi Hardware Setup
 For this project, we made use of a Raspberry Pi 3. These instructions are built assuming you are using a raspberry pi.
 
-Solder on any neccessary pins for the raspberry pi.
+Solder on any necessary pins for the raspberry pi.
 
 ### Needed Materials
 - Raspberry Pi
@@ -127,3 +127,33 @@ These wires get inserted into the hat, as shown below:
 Hardware Code is stored in ```/hardware/drawer.py```. This code gives 2 functions:
     - ```init_drawer``` which initializes the servos for the drawers and the leds. 
     - ```open_drawer``` which rotates the servo to unlock the drawer, allowing the user to open the drawer, followed by it closing.
+
+## Software setup
+
+### Intro
+The software is built up of four .py files. These are gui.py, middleware.py, sqlite_code.py, and drawer.py.
+The drawer.py code has been explained above. Here is a brief description for the rest:
+
+GUI -> uses Tkinter to create three main interfaces for the user to interact with the code.
+The GUI consists of the login screen, the patient screen, and the drugs screen. The login screen allows
+the user to enter in credentials and if there's a match in the database, the patient screen is then loaded.
+This displays the patients associated with the user. Clicking on one of the patients load the drug screen.
+This displays all drugs associated with the patient. The user is then able to dispense selected drugs.
+
+Middleware -> communicates between gui and drawer and sqlite code.
+
+Sqlite_code -> grabs information from the database such as the user, patient, and drug. Also has function
+to update drug count and last login.
+
+#### NOTE
+There are two .sql files. One that creates the database and the other being test data to run.
+Keep in mind that running the create_tables function deletes any existing tables before creating
+databases' tables.
+
+### Download
+
+#### Prerequisites
+- Install pip
+- Install sqlalchemy
+- Clone the repository to the Raspberry Pi
+- Run create_tables.sql
