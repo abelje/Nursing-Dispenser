@@ -3,7 +3,10 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
+from hardware.drawer import init_hat
 from python_db.middleware import *
+
+init_hat()
 
 def check_login_info(username, password):
     name = username.get()
@@ -554,7 +557,7 @@ def load_patient_screen(patient, name):
         dispense_drug(drug["drawer_num"])
         # amount_given(drug["name"])
 
-        root.after(10000, close_drawer(drug))
+        root.after(10000, close_drawer(drug["drawer_num"]))
 
         # update the tables
         drugs.append(drug)
