@@ -550,14 +550,21 @@ def load_patient_screen(patient, name):
 
         drug = dispense_table[0]
 
+        print("Starting dispense")
+        print("Drawer number:", drug["drawer_num"])
+
         # display the dispensing message
         dispensing_msg.grid(column=2, row=2, columnspan=2, sticky='n')
         dispensing_msg.config(text=f"Dispensing {drug['name']}")
 
+        print("Opening drawer")
+
         dispense_drug(drug["drawer_num"])
         # amount_given(drug["name"])
 
-        root.after(10000, dispense_close_drawer(drug["drawer_num"]))
+        print("Drawer open command sent")
+
+        root.after(10000, lambda: dispense_close_drawer(drug["drawer_num"]))
 
         # update the tables
         drugs.append(drug)
