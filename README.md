@@ -13,6 +13,13 @@ For this project, we made use of a Raspberry Pi 3. These instructions are built 
 
 Solder on any neccessary pins for the raspberry pi.
 
+### Needed Materials
+- Raspberry Pi
+- Wires
+- Standard Servos
+- Screws
+- Power Supply
+
 ### Installing the OS
 Information for installing Raspberry Pi OS can be found [here](https://www.raspberrypi.com/software/). Download the Raspberry Pi imager and set up the sd card using your computer.
 
