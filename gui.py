@@ -166,13 +166,13 @@ def load_login_screen():
 
     close_application = ttk.Button(
         root,
-        text="Exit",
+        text="X",
         command=lambda: root.destroy()
     )
     close_application.grid(
         column=3,
         row=0,
-        sticky='N'
+        sticky='NE'
     )
 
 # load menu screen
