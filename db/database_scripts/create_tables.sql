@@ -1,3 +1,9 @@
+DROP TABLE IF EXISTS user;
+DROP TABLE IF EXISTS patient;
+DROP TABLE IF EXISTS user_patient;
+DROP TABLE IF EXISTS drug;
+DROP TABLE IF EXISTS patient_drug;
+
 --create tables
 
 CREATE TABLE user(
