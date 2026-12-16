@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS drug(
     start_hour INTEGER NOT NULL,
     current_hour INTEGER NOT NULL,
     frequency INTEGER NOT NULL,
-    drug_count INTEGER NOT NULL DEFAULT 0,
+    drug_count INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS patient_drug(
