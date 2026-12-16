@@ -540,7 +540,7 @@ def load_patient_screen(patient, name):
 
     dispensing_msg = tk.Label(root, height=2, width=50)
 
-    def dispense():
+    def dispense(): # Remove dispense button when
         if not dispense_table:
             dispensing_msg.grid_remove()
             return
@@ -550,8 +550,6 @@ def load_patient_screen(patient, name):
         # display the dispensing message
         dispensing_msg.grid(column=2, row=2, columnspan=2, sticky='n')
         dispensing_msg.config(text=f"Dispensing {drug['name']}")
-
-        time.sleep(1)
 
         dispense_drug(drug["drawer_num"])
         # amount_given(drug["name"])
@@ -564,7 +562,7 @@ def load_patient_screen(patient, name):
         refresh_drug_frame()
         refresh_dispense_frame()
 
-        root.after(10000, dispense)
+        root.after(20000, dispense)
 
     dispense_button = ttk.Button(
         root,
