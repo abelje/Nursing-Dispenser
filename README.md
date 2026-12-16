@@ -2,6 +2,12 @@
 ## Introduction
 This project is made as an independent research project into creating an interface to allow the WLC Nursing Department to be able to fake dispensing drugs similar to a hospital. There are two parts for this project, the hardware, setting up the Raspberry Pi and 3d printing components. The other is the frontend, building the GUI and creating the necessary database.
 
+![drawer-front](/images/drawer-front.jpg)
+
+A application was made using tkinter to allow for the mock dispensing of medicine, as shown below:
+
+![program](/images/program-running.jpg)
+
 ## Raspberry Pi Hardware Setup
 For this project, we made use of a Raspberry Pi 3. These instructions are built assuming you are using a raspberry pi.
 
@@ -59,7 +65,8 @@ Pigpio is required to stop jitter of servos on the raspberry pi. Make it a start
     ```
     [Desktop Entry]
     Name=program.desktop
-    Exec=env/bin/python3 /path/p.py
+    Exec=/home/user/env/bin/python3 /path/p.py
+    Path=/home/user/path/p.py
     Icon=/path/icon.png
     Type=Application
     Categories=Programming
@@ -96,3 +103,15 @@ Files are located under ```hardware/3D-Models```. The Raspberry Pi case files or
 - VESA_BASE_75.stl from [Raspberry PI 3 B+ Case](https://www.printables.com/model/195683-raspberry-pi-3-b-case/files) by Alex A. on Printables
 - Power Supply Box by Jonathan Abel [Tinkercad Power Supply Box](https://www.tinkercad.com/things/j4cFT0lMdoc-box-for-power-supply?sharecode=JTmyIY8HDY2GwD2qaHnmSiif7J7ZKLIcgQRIuaZ3pcA)
 - Drawer Files Supplied by Professor
+
+### Wiring
+The final wiring was completed with the raspberry pi and the hat being fully powered by a powersupply. Image of wiring shown below. With the current code setup, leds are set up on pins 8-15 and the servos on pins 0-7.
+
+![drawer-overview](/images/drawer-overview.jpg)
+
+The power supply is wired with power coming out from the right, one going to the pi, and 2 wires going to the hat.
+![power-suppy](/images/power-supply-front.jpg)
+
+These wires get inserted into the hat, as shown below:
+
+![wiring](/images/wiring-overhead-view.jpg)
