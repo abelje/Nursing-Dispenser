@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-import time
 import tkinter as tk
 from tkinter import ttk
+
+from sqlalchemy.engine import row
 
 from hardware.drawer import init_hat
 from python_db.middleware import *
@@ -161,6 +162,16 @@ def load_login_screen():
         row=2,
         sticky='N',
         columnspan=2
+    )
+
+    close_application = ttk.Button(
+        root,
+        text="Exit",
+        command=lambda: root.destroy()
+    )
+    close_application.grid(
+        column=3,
+        row=1
     )
 
 # load menu screen
