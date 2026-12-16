@@ -38,3 +38,5 @@ if __name__ == "__main__":
     init_hat()
 
     open_drawer(1)
+    sleep(5)
+    close_drawer(1)
