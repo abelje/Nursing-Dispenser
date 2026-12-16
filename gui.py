@@ -171,7 +171,7 @@ def load_login_screen():
     )
     close_application.grid(
         column=3,
-        row=1
+        row=0
     )
 
 # load menu screen
