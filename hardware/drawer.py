@@ -26,7 +26,7 @@ def open_drawer(drawer_id):
     kit.servo[real_servo].angle = 0 # decrement id by 1 to get it into 0-15
     if real_servo < 8: # stop from assigning to a servo
         hat.channels[15 - real_servo].duty_cycle = 0xffff # led on
-    sleep(5)
+    sleep(10)
     kit.servo[real_servo].angle = 90
     if (real_servo) < 8: # stop from assigning to a servo
         hat.channels[15 - real_servo].duty_cycle = 0 # led off
