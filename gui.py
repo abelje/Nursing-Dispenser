@@ -554,6 +554,8 @@ def load_patient_screen(patient, name):
         dispense_drug(drug["drawer_num"])
         # amount_given(drug["name"])
 
+        root.after(10000, close_drawer(drug))
+
         # update the tables
         drugs.append(drug)
         del dispense_table[0]
@@ -562,7 +564,6 @@ def load_patient_screen(patient, name):
         refresh_drug_frame()
         refresh_dispense_frame()
 
-        root.after(10000, close_drawer(drug))
         root.after(10000, dispense)
 
     dispense_button = ttk.Button(
