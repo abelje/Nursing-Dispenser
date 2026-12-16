@@ -1,6 +1,6 @@
 import time
 
-from hardware.drawer import open_drawer
+from hardware.drawer import open_drawer, close_drawer
 from .sqlite_code import *
 
 def authenticate(username, pswd):
@@ -45,5 +45,5 @@ def dispense_drug(drug_drawer_num):
     # print(f"opened drawer {drug_drawer_num}")
     # time.sleep(10)
 
-def close_drawer(drug_drawer_num):
+def dispense_close_drawer(drug_drawer_num):
     close_drawer(drug_drawer_num)
